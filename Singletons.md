@@ -5,7 +5,7 @@ Layton 推荐使用嵌入在 App 中的容器来创建和维护单例对象
 
 ### 如何使用容器管理对象？
 有三种方式可以将一个对象注册进容器中：
-1. 使用依赖注入。所有依赖注入的对象都由容器维护。
+1. 使用[依赖注入](https://github.com/Jinxes/layton/wiki/Dependent-injection)。所有依赖注入的对象都由容器维护。
 2. 使用 dependentService，dependentService 服务可以帮助开发者轻松的创建单例，并且可选择的注入参数，或直接获取实例：
 ```php
 use Layton\Library\Http\Response;
