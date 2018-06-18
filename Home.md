@@ -1,4 +1,4 @@
-# Layton 网络框架。
+# Layton Web Framework.
 
 ## Layton 是什么？
 Layton 是一个基于 PHP 语言的网络框架  
