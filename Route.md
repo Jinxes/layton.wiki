@@ -38,11 +38,23 @@ $app->get('/test', TestController::class . '>index');
 
 ### 路由的参数
 路由可以通过 `:num`, `:str`, `all` 关键字匹配参数
-_路由可以传递参数_
-1. 数字类型参数:
+1. 通过闭包函数接收:
 ```php
 $app->get('/test/:num', function ($id) {
     echo $id;
 });
 ```
 访问 `/test/1`，输出 `1`
+
+2. 通过控制器方法接收:
+```php
+class TestController
+{
+    public function test($id)
+    {
+        echo $id;
+    }
+}
+
+$app->get('/test/:num', TestController::class . '>test');
+```
