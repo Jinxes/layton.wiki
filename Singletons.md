@@ -25,7 +25,7 @@ $testService = $testServiceDependent->instance();
 // 调用 test 方法，并注入参数，实现控制反转
 $result = $testServiceDependent->injection('test', ['this is a test']);
 ```
-   依赖注入和 dependentService 注册的对象，在容器中的索引值均为类的完整命名空间
+   依赖注入和 dependentService 注册的对象，在容器中的索引值均为类的完整命名空间  
 3. 显式载入容器
 当我们需要注册一个不符合`可注入类`的对象时，需要显式的将实例载入容器  
 ```php
