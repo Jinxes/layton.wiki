@@ -18,7 +18,7 @@ use Layton\Library\Http\Response;
 $app = new \Layton\App();
 
 $app->get('/user/:num', function (Response $response, $id) {
-    return $response->html('Hello World');
+    return $response->html('Hello World!');
 });
 
 (new \Layton\Accept($app))->send();
