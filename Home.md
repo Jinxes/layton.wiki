@@ -11,6 +11,11 @@ Layton 提供一个极度自由的松耦合架构，最大限度的迎合使用�
 * 一个 PSR-11 标准容器(PSR Container)
 * 一个高效的依赖注入驱动
 
+## 如何安装？
+```php
+composer require layton/layton dev-master
+```
+
 ## Layton 的 Hello World
 ```php
 use Layton\Library\Http\Response;
