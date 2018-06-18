@@ -22,3 +22,5 @@ $container->config->set('test', false);
 ```php
 $container->config->remove('test');
 ```
+
+容器的 config 项是可选的，在容器中添加 config 项是一种约定俗成的做法，但它只是一个普通的容器字段而已。
