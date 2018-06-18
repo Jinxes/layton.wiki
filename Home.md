@@ -13,7 +13,6 @@ Layton 提供一个极度自由的松耦合架构，最大限度的迎合使用�
 
 ## 我可能需要一个 Hello World :)
 ```php
-use Layton\Accept;
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
@@ -21,4 +20,6 @@ $app = new \Layton\App();
 $app->get('/user/:num', function (Response $response, $id) {
     return $response->html('Hello World');
 });
+
+(new \Layton\Accept($app))->send();
 ```
