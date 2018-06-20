@@ -16,15 +16,31 @@ Layton 提供一个极度自由的松耦合架构，最大限度的迎合使用�
 composer require layton/layton dev-master
 ```
 
-## Layton 的 Hello World
+## 第一个应用程序
+1. _极简风格_
 ```php
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
 
-$app->get('/user/:num', function (Response $response, $id) {
+$app->get('/', function (Response $response) {
     return $response->html('Hello World!');
 });
 
-(new \Layton\Accept($app))->send();
+
+$app->start();
+
+```
+2. _装饰器风格_
+```php
+use Layton\Library\Http\Response;
+
+$app = new \Layton\App();
+
+$app->route('/', ['GET'])
+(function(Response $response) {
+    return $response->html('Hello World!');
+});
+
+$app->start();
 ```
