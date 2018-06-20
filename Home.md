@@ -37,10 +37,11 @@ use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
 
-$app->route('/', ['GET'])
-(function(Response $response) {
-    return $response->html('Hello World!');
-});
+$app->route('/', ['GET'])(
+    function(Response $response) {
+        return $response->html('Hello World!');
+    }
+);
 
 $app->start();
 ```
