@@ -4,36 +4,41 @@
 * 路由是 Layton 的请求匹配器，负责匹配和转发请求到中间件和控制器。
 * 路由是 业务逻辑层的核心，所有用户态逻辑都由 route 匹配连接。
 
-## 如何使用路由？
-_路由的形式：_
-1. 基于 app 的 root 路由:
+### Layton 路由的两种形态：
+1. 快速路由：
 ```php
-// /user
 $app->get('/user', function () {
+    ...
+});
 
+$app->get('/user', Controller::class . '>index');
+```
+快速路由适合简单快速的直连业务代码。  
+2. 路由生成器：
+```php
+$app->route('/app', ['GET'. 'POST'])
+(function() {
+    ...
 });
 ```
-2. 路由组:
+路由生成器配合闭包控制器和装饰器更加直观。
+
+## 路由组:
 ```php
 // /api/user
 $app->group('/api', function($route) {
+
     $route->get('/user', function () {
 
     });
-});
-```
-
-_路由的种类：_
-1. 闭包路由
-```php
-$app->get('/user', function () {
 
 });
-```
-2. 控制器路由
-```php
-// TestController::index()
-$app->get('/test', TestController::class . '>index');
+
+$app->('/app', function($route) {
+
+    $route->get('/user', Controller::class . '>index');
+
+});
 ```
 
 ### 路由的参数
