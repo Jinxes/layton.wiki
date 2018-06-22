@@ -77,6 +77,8 @@ $app->start();
 ### 嵌套路由组
 ```php
 $app = new App();
+
+// http://localhost/app/hello/world
 $app->group('/app', function($route) {
     $route->group('/hello', function($route) {
         $route->get('/world', function() {
@@ -84,4 +86,6 @@ $app->group('/app', function($route) {
         });
     });
 });
+
+$app->start();
 ```
