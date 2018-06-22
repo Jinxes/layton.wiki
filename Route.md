@@ -20,6 +20,7 @@ $app->get('/app', function() {
 
 $app->start();
 ```
+http://localhost/app   
 _控制器路由_
 ```php
 $app = new App();
@@ -36,6 +37,7 @@ $app->get('/app', 'Controller>test');
 
 $app->start();
 ```
+http://localhost/app   
 
 ### 路由生成器 (Route Factory)
 路由生成器会生成一个装饰器，用来产生路由字段，生成器可以接收一个数组用来匹配多个 Http Method。  
@@ -51,6 +53,8 @@ $app->route('/app', ['GET', 'POST'])
 
 $app->start();
 ```
+http://localhost/app   
+
 _控制器路由_
 ```php
 $app = new App();
@@ -59,13 +63,14 @@ $app->route('/app', 'GET')('Controller', 'test');
 
 $app->start();
 ```
+http://localhost/app   
+
 ### 路由组(Route Group)
 路由组帮助开发者管理相同前缀的路由字段，并且可以为多个路由字段绑定统一的中间件。  
 两种方式编写路由组：
 ```php
 $app = new App();
 
-// http://localhost/app/hello
 $app->group('/app', function($route) {
     $route->get('/hello', function() {
         echo 'Hello World';
@@ -74,11 +79,12 @@ $app->group('/app', function($route) {
 
 $app->start();
 ```
+http://localhost/app/hello   
+
 ### 嵌套路由组
 ```php
 $app = new App();
 
-// http://localhost/app/hello/world
 $app->group('/app', function($route) {
     $route->group('/hello', function($route) {
         $route->get('/world', function() {
@@ -89,3 +95,4 @@ $app->group('/app', function($route) {
 
 $app->start();
 ```
+http://localhost/app/hello/world
