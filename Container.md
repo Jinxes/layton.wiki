@@ -8,7 +8,7 @@
 添加容器对象有两种方式：
 1. 直接赋值
 ```php
-$app->container->test = 'test';
+$app->container->test = 'TEST';
 ```
 2. 注册闭包
 ```php
@@ -30,9 +30,13 @@ class TestController
     }
 }
 ```
-当使用路由闭包时，使用 use 将 $app 注入到函数中即可取到 container
+在闭包中使用 Container
 ```php
-$app->get('/test', function () use ($app) {
-    echo $app->container->test;
+$app->get('/app', function() {
+    echo $this->container->test;
 });
+```
+http://localhost/app
+```
+TEST
 ```
