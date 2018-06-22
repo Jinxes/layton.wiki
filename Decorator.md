@@ -3,56 +3,85 @@
 很多流行的编程语言都在语言层面上实现了装饰器（如 Python， Java 和 ES7），但是，想在 PHP 中使用装饰器模式却并不那么优雅。  
 **Layton 的 Decorator 意在解决这一痛点。**
 
+### Layton 装饰器的特点
+* 必须是可调用对象
+* 接收一个 Closure 对象作为参数
+* 必须返回一个可调用对象
+* 返回的可调用对象支持依赖注入
+
 ### 如何使用装饰器？
 _编写一个装饰器函数：_
 ```php
 use Layton\Library\Http\Response;
 
-// 将返回的数据用 json 格式输出
+// 将返回的数组用 json 格式输出
 function jsonDecorator($callback) {
-    return function(Response $response, $id) use ($callback) {
-        $data = $callback($id);
+    return function(Response $response) use ($callback) {
+        $data = $callback();
         return $response->json($data);
     };
 }
 ```
-_在路由中添加装饰器：_
+
+#### 为路由字段添加装饰器
+_在快速路由中添加装饰器：_
 ```php
-$app->route('/app/:num', 'GET')->wrappers([
+$app = new \Layton\App();
+
+$app->get('/app', function() {
+    return ['hello' => 'world'];
+})->wrappers([
     jsonDecorator::class
-])
-(function($id) {
-    return ['id' => $id];
+]);
+```
+http://localhost/app  
+```
+{"hello":"world"}
+```
+_在路由生成器上添加装饰器：_
+```php
+$app->route('/app', ['GET'])
+([ jsonDecorator::class ])
+(function() {
+    return ['hello' => 'world'];
 });
 ```
-当访问 http://localhost:8000/app/12 时，将输出
+http://localhost/app  
 ```
-{"id":"12"}
+{"hello":"world"}
 ```
 
-### 添加装饰器的方式
-1. 在路由生成器上添加
+_在路由装饰器上添加装饰器：_
 ```php
-$app->route('/app/:num', 'GET')->wrappers([
-    decorator::class,
-    ...
-])
+$app->route('/app', ['GET'])
+(function() {
+    return ['hello' => 'world'];
+})->wrappers([jsonDecorator::class]);
 ```
-2. 在 Route 实例的末尾添加
+http://localhost/app  
+```
+{"hello":"world"}
+```
+
+### 通过装饰器添加参数
+装饰器接收一个 $callback 参数，指向下一个装饰器或控制器，开发者可以利用 callback 函数给后续的组件添加参数：  
 ```php
-$app->route('/app/:num', 'GET')(Controller::class, 'index')->wrappers([
-    decorator::class,
-    ...
-]);
+$app = new \Layton\App();
 
-$app->get('/api/user/:num', Ctrl::class . '>test')->wrappers([
-    decorator::class,
-    ...
+function jsonDecorator($callback) {
+    return function() use ($callback) {
+        $name = 'Hello';
+        return $callback($name);
+    };
+}
+
+$app->get('/app', function($name) {
+    echo $name;
+})->wrappers([
+    jsonDecorator::class
 ]);
 ```
-
-### Layton 对装饰器的定义：
-* 必须是可调用对象
-* 接收一个 Closure 对象作为参数
-* 必须返回一个可调用对象
-* 返回的可调用对象支持依赖注入
+http://localhost:8000/app
+```
+hello
+```
