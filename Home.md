@@ -11,7 +11,7 @@ Layton 拥护 “There's More Than One Way To Do It” 的思想，选用最酷�
 * 一个高度自由的 URL 路由
 * 一个 PSR-11 标准容器(PSR Container)
 * 一个高效的依赖注入驱动
-* 一个直观且易于维护的装饰器接口
+* 一个直观且易于维护的包装器接口
 
 ## 如何安装？
 ```php
