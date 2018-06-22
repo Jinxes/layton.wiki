@@ -12,7 +12,7 @@ Layton 实现了两种样式的路由，开发者可以自由选择，以适应�
 快速路由更加符合开发者对“路由”的主管印象，写法简洁易懂，更适合在传统架构中构建请求的映射关系表。  
 _配合 Closure 的路由_
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 $app->get('/app', function() {
     echo 'Hello World';
@@ -23,7 +23,7 @@ $app->start();
 http://localhost/app   
 _控制器路由_
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 class Controller
 {
@@ -44,7 +44,7 @@ http://localhost/app
 路由装饰器接收一个闭包或控制器、方法两个参数。  
 _配合 Closure 的路由生成器_
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 $app->route('/app', ['GET', 'POST'])
 (function() {
@@ -57,7 +57,7 @@ http://localhost/app
 
 _控制器路由_
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 $app->route('/app', 'GET')('Controller', 'test');
 
@@ -69,7 +69,7 @@ http://localhost/app
 路由组帮助开发者管理相同前缀的路由字段，并且可以为多个路由字段绑定统一的中间件。  
 两种方式编写路由组：
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 $app->group('/app', function($route) {
     $route->get('/hello', function() {
@@ -83,7 +83,7 @@ http://localhost/app/hello
 
 ### 嵌套路由组
 ```php
-$app = new App();
+$app = new \Layton\App();
 
 $app->group('/app', function($route) {
     $route->group('/hello', function($route) {
@@ -96,3 +96,16 @@ $app->group('/app', function($route) {
 $app->start();
 ```
 http://localhost/app/hello/world
+
+### 设置和获取 URL 参数
+在 URL 中通过 <参数名称> 格式设置一个 URL 参数，之后可以通过 Request::getAttribute 方法取出对应的参数，关于 Request 对象有专门的章节介绍。   
+```php
+$app->get('/app/<name>', function(Request $request, Response $response) {
+    $name = $request->getAttribute('name');
+    return $response->html($name);
+});
+```
+http://localhost/app/hello
+```
+hello
+```
