@@ -6,12 +6,12 @@ Layton 将依赖注入与容器结合，使得被注入的对象在整个声明�
 如 Request 对象的 withAttribute 方法，就是利用了这一特性。
 
 ### 如何使用依赖注入？
-在控制器方法或函数的参数中声明对象类型，路由参数在注入参数之后，并且，除被注入参数之外的其他参数不可显式声明类型。
+在控制器方法或函数的参数中声明对象类型，除被注入参数之外的其他参数不可显式声明类型。
 ```php
 use Layton\Library\Http\Response;
 
 // 注入 Response 实例到 $response
-$app->get('/user/:num', function (Response $response, $id) {
+$app->get('/app', function (Response $response) {
     return $response->html('Hello World');
 });
 ```
@@ -21,9 +21,9 @@ use Layton\Library\Http\Request;
 
 class TestMiddleware extends BaseMiddleware
 {
-    // /test/:num
-    public function handle(Request $request, $next, $id)
+    public function handle(Request $request, $next)
     {
+        $request->withAttribute('name', '小明');
         $next();
     }
 }
