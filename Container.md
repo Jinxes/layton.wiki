@@ -19,11 +19,10 @@ $this->container->testService = function($container) {
 _当使用闭包时，只有在第一次取出 testService 时，对象才会初始化_
 
 ### 如何调用容器
-容器对象会直接注入到控制器中的 $container 属性中
+容器对象会直接注入到控制器中的 $container 属性中，您可以在类和闭包函数中以相同的方式获取 Container
 ```php
 class TestController
 {
-    // 输出 test
     public function test()
     {
         echo $this->container->test;
