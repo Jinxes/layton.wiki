@@ -4,7 +4,7 @@
 Layton 推荐使用嵌入在 App 中的容器来创建和维护单例对象
 
 ### 如何使用容器管理对象？
-有三种方式可以将一个对象注册进容器中：
+有三种方式可以将一个对象注册到容器中：
 1. 使用[依赖注入](https://github.com/Jinxes/layton/wiki/Dependent-injection)。所有依赖注入的对象都由容器维护。
 2. 使用 dependentService，dependentService 服务可以帮助开发者轻松的创建单例，并且可选择的注入参数，或直接获取实例：
 ```php
@@ -25,7 +25,8 @@ $testService = $testServiceDependent->instance();
 // 调用 test 方法，并注入参数，实现控制反转
 $result = $testServiceDependent->injection('test', ['this is a test']);
 ```
-   依赖注入和 dependentService 注册的对象，在容器中的索引值均为类的完整命名空间  
+依赖注入和 dependentService 注册的对象，在容器中的索引值均为类的完整命名空间   
+
 3. 显式载入容器
 当我们需要注册一个不符合`可注入类`的对象时，需要显式的将实例载入容器  
 ```php
