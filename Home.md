@@ -35,6 +35,7 @@ $app->start();
 ```
 2. _装饰器风格_
 ```php
+# index.php
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
@@ -46,3 +47,4 @@ $app->route('/', ['GET'])
 
 $app->start();
 ```
+http://localhost
