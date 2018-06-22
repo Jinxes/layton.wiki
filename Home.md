@@ -21,6 +21,7 @@ composer require layton/layton dev-master
 ## 第一个应用程序
 1. _极简风格_
 ```php
+# index.php
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
