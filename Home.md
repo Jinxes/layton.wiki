@@ -3,7 +3,7 @@
 ## Layton 是什么？
 Layton 是一个基于 PHP 语言的网络框架  
 Layton 提倡用最简单直接的方式进行开发，从零开始构建自己的应用程序  
-Layton 提供一个极度自由的松耦合架构，最大限度的迎合使用者的思维方式和编程习惯。 
+Layton 提供一个极度自由的松耦合架构，最大限度的迎合使用者的思维方式和编程习惯。   
 Layton 拥护 “There's More Than One Way To Do It” 的思想，选用最佳的解决方案
 
 ## Layton 提供了什么？
