@@ -1,65 +1,87 @@
 ## 路由组件 (Route)
 
 ### 路由是什么？
-* 路由是 Layton 的请求匹配器，负责匹配和转发请求到中间件和控制器。
-* 路由是 业务逻辑层的核心，所有用户态逻辑都由 route 匹配连接。
+路由是 Layton 的请求匹配器，负责匹配和转发请求到中间件、装饰器和控制器，路由是业务逻辑层的核心，所有用户态逻辑都由 route 匹配连接。
+Layton 实现了两种样式的路由，开发者可以自由选择，以适应不同的场景和习惯。
 
-### Layton 路由的两种形态：
-1. 快速路由：
+### 路由的原理
+路由映射的原理是将收集到的路由信息拼装成几组 Route 对象，一个 Route 对象 称为一个“路由字段”，之后在 App 中对所有路由字段进行匹配，提取 URL 参数(attribute)后，将请求转发给对应的下层组件(中间件、控制器 等)。
+
+### 快速路由 (Fast Route)
+快速路由会在第一时间生成路由字段，并注册控制器。后续可以通过 middleWare 方法和 wrappers 方法注册中间件和装饰器。  
+快速路由更加符合开发者对“路由”的主管印象，写法简洁易懂，更适合在传统架构中构建请求的映射关系表。  
+_配合 Closure 的路由_
 ```php
-$app->get('/user', function () {
-    ...
+$app = new App();
+
+$app->get('/app', function() {
+    echo 'Hello World';
 });
 
-$app->get('/user', Controller::class . '>index');
+$app->start();
 ```
-快速路由适合简单快速的直连业务代码。  
-2. 路由生成器：
+_控制器路由_
 ```php
-$app->route('/app', ['GET'. 'POST'])
-(function() {
-    ...
-});
-```
-路由生成器配合闭包控制器和装饰器更加直观。
+$app = new App();
 
-## 路由组:
-```php
-// /api/user
-$app->group('/api', function($route) {
-
-    $route->get('/user', function () {
-
-    });
-
-});
-
-$app->('/app', function($route) {
-
-    $route->get('/user', Controller::class . '>index');
-
-});
-```
-
-### 路由的参数
-路由可以通过 `:num`, `:str`, `all` 关键字匹配参数
-1. 通过闭包函数接收:
-```php
-$app->get('/test/:num', function ($id) {
-    echo $id;
-});
-```
-访问 `/test/1`，输出 `1`
-
-2. 通过控制器方法接收:
-```php
-class TestController
+class Controller
 {
-    public function test($id)
+    public function test()
     {
-        echo $id;
+        echo 'Hello World';
     }
 }
 
-$app->get('/test/:num', TestController::class . '>test');
+$app->get('/app', 'Controller>test');
+
+$app->start();
+```
+
+### 路由生成器 (Route Factory)
+路由生成器会生成一个装饰器，用来产生路由字段，生成器可以接收一个数组用来匹配多个 Http Method。  
+路由装饰器接收一个闭包或控制器、方法两个参数。  
+_配合 Closure 的路由生成器_
+```php
+$app = new App();
+
+$app->route('/app', ['GET', 'POST'])
+(function() {
+    echo 'Hello World';
+});
+
+$app->start();
+```
+_控制器路由_
+```php
+$app = new App();
+
+$app->route('/app', 'GET')('Controller', 'test');
+
+$app->start();
+```
+### 路由组(Route Group)
+路由组帮助开发者管理相同前缀的路由字段，并且可以为多个路由字段绑定统一的中间件。  
+两种方式编写路由组：
+```php
+$app = new App();
+
+// http://localhost/app/hello
+$app->group('/app', function($route) {
+    $route->get('/hello', function() {
+        echo 'Hello World';
+    });
+});
+
+$app->start();
+```
+### 嵌套路由组
+```php
+$app = new App();
+$app->group('/app', function($route) {
+    $route->group('/hello', function($route) {
+        $route->get('/world', function() {
+            echo 'Hello World';
+        });
+    });
+});
 ```
