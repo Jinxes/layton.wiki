@@ -42,9 +42,7 @@ $app->get('/app', function (Request $request, Response $response) {
 
 ```
 http://localhost/app
-```
-TestMiddleware
-```
+> TestMiddleware
 
 ### 通过中间件终止请求：
 不调用 $next 函数时标识流程终止，这时，可以选择返回一个 Response 对象作为应答
@@ -65,9 +63,7 @@ $app->get('/app', function (Response $response) {
 
 ```
 http://localhost/app
-```
-验证不通过
-```
+> 验证不通过
 
 ### 中间件的顺序
 执行顺序从整体来看是 由外向内，在单个 middleWare 方法中是从左到右
