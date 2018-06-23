@@ -21,6 +21,7 @@ composer require layton/layton dev-master
 1. _极简风格_
 ```php
 # index.php
+require 'vendor/autoload.php';
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
@@ -36,6 +37,7 @@ $app->start();
 2. _装饰器风格_
 ```php
 # index.php
+require 'vendor/autoload.php';
 use Layton\Library\Http\Response;
 
 $app = new \Layton\App();
