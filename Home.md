@@ -48,3 +48,16 @@ $app->route('/', ['GET'])
 $app->start();
 ```
 http://localhost
+
+### 快速浏览
+1. [App](https://github.com/Jinxes/layton/wiki/App)
+2. [Container](https://github.com/Jinxes/layton/wiki/Container)
+3. [Dependent injection](https://github.com/Jinxes/layton/wiki/Dependent-injection)
+4. [Route](https://github.com/Jinxes/layton/wiki/Route)
+5. [Config](https://github.com/Jinxes/layton/wiki/Config)
+6. [Controller](https://github.com/Jinxes/layton/wiki/Controller)
+7. [Decorator](https://github.com/Jinxes/layton/wiki/Decorator)
+8. [Middleware](https://github.com/Jinxes/layton/wiki/Middleware)
+9. [Singletons](https://github.com/Jinxes/layton/wiki/Singletons)
+10. [Command line](https://github.com/Jinxes/layton/wiki/Command-line)
+11. [there's more than one way to skin a cat](https://github.com/Jinxes/layton/wiki/there's-more-than-one-way-to-skin-a-cat)
