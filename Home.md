@@ -60,4 +60,4 @@ http://localhost
 8. [Middleware](https://github.com/Jinxes/layton/wiki/Middleware)
 9. [Singletons](https://github.com/Jinxes/layton/wiki/Singletons)
 10. [Command line](https://github.com/Jinxes/layton/wiki/Command-line)
-11. [there's more than one way to skin a cat](https://github.com/Jinxes/layton/wiki/there's-more-than-one-way-to-skin-a-cat)
+11. [There's more than one way to skin a cat](https://github.com/Jinxes/layton/wiki/There's-more-than-one-way-to-skin-a-cat)
