@@ -36,6 +36,4 @@ $app->get('/app', function() {
 });
 ```
 http://localhost/app
-```
-TEST
-```
+> TEST
