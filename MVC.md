@@ -127,4 +127,5 @@ class BookController
 </html>
 ```
 http://localhost   
+![view](https://user-images.githubusercontent.com/37512869/41859931-e7bf470c-78cf-11e8-9020-b3b0c3731ab7.png)
 好麻烦...你们自己研究吧...
