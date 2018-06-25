@@ -60,14 +60,10 @@ $app->start();
 ### 定义路由
 ```php
 # /config/router.php
-use App\Shop\Http\Controller\BookController;
+use App\Store\Http\Controller\BookController;
 
 /** @var \Layton\App $app */
-$app->group('/api', function($route) {
-
-    $route->get('/user/<id>', BookController::class . '>index');
-
-});
+$app->get('/', BookController::class . '>index');
 ```
 
 ### 创建 Controller
